@@ -831,3 +831,26 @@ h1 {
 .support-foot a + span {
   margin: 0 4px;
 }
+
+/* 押した感触（全アプリ共通の「触ったらすぐ反応」2026-12-28）。scale は transform と重ならない */
+button, [role="button"], a.btn, a.button {
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.12s ease, filter 0.12s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+button:active:not(:disabled), [role="button"]:active, a.btn:active, a.button:active {
+  scale: 0.97;
+  filter: brightness(0.95);
+}
+@media (prefers-reduced-motion: reduce) {
+  button:active:not(:disabled), [role="button"]:active, a.btn:active, a.button:active { scale: 1; }
+}
+
+.intro-flow{display:flex;justify-content:center;align-items:center;gap:8px;margin:8px 0 18px}
+.intro-flow span{display:flex;flex-direction:column;align-items:center;font-size:2rem;animation:flow-pop .5s ease both}
+.intro-flow span:nth-of-type(2){animation-delay:.2s}.intro-flow span:nth-of-type(3){animation-delay:.4s}
+.intro-flow small{font-size:.75rem;margin-top:4px}
+.intro-flow i{font-style:normal;opacity:.5}
+@keyframes flow-pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+#start-btn{animation:btn-breathe 2.6s ease-in-out infinite}
+@keyframes btn-breathe{0%,100%{scale:1}50%{scale:1.03}}
+@media (prefers-reduced-motion:reduce){.intro-flow span,#start-btn{animation:none}}
